@@ -1,36 +1,34 @@
 # SDR Logic Simulator
 
-## Description
+##  Description
 
-SDR Logic Simulator is a C++ project that
-demonstrates the basic working principles of
-Software Defined Radio systems.
-
-It simulates digital modulation, signal
-transmission, noise addition, reception,
-demodulation, and signal analysis.
+A C++ Software Defined Radio (SDR) simulator for exploring a basic digital communication chain with BPSK and QPSK. It maps input bits to I/Q symbols, applies configurable noise, demodulates received symbols, and reports recovered bits, signal power, and bit errors. Built for learning and testing fundamental SDR signal-processing concepts.SDR Logic Simulator is a C++-based educational project designed to demonstrate the fundamental operations of Software Defined Radio systems. It simulates digital modulation, signal transmission, noise addition, signal reception, demodulation, and signal performance analysis.The simulator supports BPSK and QPSK modulation techniques and uses complex numbers to represent I/Q signals.
 
 ## Features
 
-- BPSK modulation
-- QPSK modulation
-- Binary data processing
-- I/Q signal representation
-- Noise channel simulation
-- Signal power calculation
-- Bit error detection
-- Transmitter and receiver simulation
+- BPSK modulation and demodulation.
+- QPSK modulation and demodulation.
+- Binary input data processing.
+- I/Q signal representation.
+- Simulated noise channel.
+- Signal power calculation.
+- Bit error detection.
+- Transmitter and receiver simulation.
+- Automated testbench verification.
 
 ## Technologies Used
 
-- C++
-- C++ Standard Library
-- Complex Number Processing
-- Digital Signal Processing
-- Makefile
-- Git and GitHub
+- Programming Language: C++
+- Compiler: GCC / G++
+- Concepts: Digital Signal Processing (DSP)
+- Modulation: BPSK and QPSK
+- Libraries: C++ Standard Library
+- Build Tool: Makefile
+- Version Control: Git and GitHub
 
 ## Repository Structure
+
+```text
 SDR-Logic-Simulator/
 │
 ├── src/
@@ -53,36 +51,58 @@ SDR-Logic-Simulator/
 │
 ├── README.md
 ├── Makefile
-├── .gitignore
 └── LICENSE
+```
 
-## Compilation
-Step 1: Compile the project
-</> Bash
+## Working Principle
 
-make
+The SDR Logic Simulator operates through the following stages:
 
-Step 2: Execute the simulator
-</> Bash
+- Input Generation: Accepts binary input data, modulation type, and noise amplitude.
+- Digital Modulation: Converts binary bits into complex symbols using BPSK or QPSK.
+- Signal Transmission: Generates the modulated baseband signal.
+- Channel Simulation: Adds configurable deterministic noise to the transmitted signal.
+- Signal Reception: Receives the simulated noisy signal.
+- Demodulation: Converts received symbols back into binary data.
+- Performance Analysis: Calculates received signal power and bit errors.
+- Output Generation: Displays original bits, recovered bits, signal power, and error count.
 
-./sdr_simulator
+## Scope
 
-Step 3: Run the testbench
-</> Bash
+1. The project focuses on simulating SDR baseband operations, including BPSK and QPSK modulation, signal reception, and demodulation using C++.
+2. It provides basic signal power and bit error analysis to help understand digital communication processes and evaluate simulated signal performance.
 
-make test
+## Applications
 
-Step 4: Clean compiled files
-</> Bash
+1. Learning Software Defined Radio concepts.
+2. Digital modulation and demodulation analysis.
+3. Basic digital communication system simulation.
+4. Understanding I/Q signal representation.
+5. Educational digital signal processing experiments.
 
-make clean
+## Limitations
 
-Sample Input
+1. Supports only BPSK and QPSK modulation techniques.
+2. Uses a simplified deterministic noise model instead of a realistic wireless channel.
+3. Does not process signals from physical SDR hardware.
+4. Does not implement actual RF transmission or reception.
+5. Does not include advanced synchronization, channel estimation, or error correction techniques.
+
+## Sample Input
+
+File: data/sample_input.txt
+
+```text
 modulation=BPSK
 bits=10110010
 noise_amplitude=0.00
+```
 
-sample output
+## Sample Output
+
+File: data/sample_output.txt
+
+```text
 ================================
       SDR LOGIC SIMULATOR
 ================================
@@ -93,44 +113,90 @@ Noise Amplitude  : 0.00
 Received Power   : 1.0000
 Bit Errors       : 0
 ================================
+```
 
-Testbench output
+## QPSK Sample Input
+
+```text
+modulation=QPSK
+bits=10110010
+noise_amplitude=0.00
+```
+
+## QPSK Sample Output
+
+```text
 ================================
-       SDR TEST RESULTS
+      SDR LOGIC SIMULATOR
 ================================
+Modulation       : QPSK
+Original Bits    : 10110010
+Recovered Bits   : 10110010
+Noise Amplitude  : 0.00
+Received Power   : 1.0000
+Bit Errors       : 0
+================================
+```
 
-Test 1: BPSK Modulation       - PASSED
-Test 2: BPSK Demodulation     - PASSED
-Test 3: QPSK Modulation       - PASSED
-Test 4: QPSK Demodulation     - PASSED
-Test 5: Signal Power          - PASSED
-Test 6: Bit Error Calculation- PASSED
-Test 7: Noise Addition        - PASSED
+## Compilation and Execution
 
+### Prerequisites
+
+- C++ compiler (G++)
+- Make utility
+- Git (optional)
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/your-username/SDR-Logic-Simulator.git
+```
+
+### Step 2: Navigate to the Project Directory
+
+```bash
+cd SDR-Logic-Simulator
+```
+
+### Step 3: Compile the Project
+
+```bash
+make
+```
+
+### Step 4: Run the Simulator
+
+```bash
+./sdr_simulator
+```
+
+### Step 5: Run with a Custom Input File
+
+```bash
+./sdr_simulator data/sample_input.txt
+```
+
+### Step 6: Execute Testbench
+
+```bash
+make test
+```
+
+Expected test output:
+
+```text
 All SDR Simulator Tests Passed!
+```
 
-## Applications
-- Learning Software Defined Radio concepts.
--  Digital modulation and demodulation analysis.
-- Basic communication system simulation.
-- Understanding I/Q signal representation.
-- Educational digital signal processing experiments.
+### Step 7: Clean Compiled Files
 
-## Scope
+```bash
+make clean
+```
 
-- The project focuses on simulating SDR baseband operations, including BPSK and QPSK modulation, signal reception, and demodulation using C++.
-- It provides basic signal power and bit error analysis to help understand digital communication processes and evaluate simulated signal performance.
-
-## Limitations
-- Supports only BPSK and QPSK modulation.
-- Uses a simplified deterministic noise model.
-- Does not process real SDR hardware signals.
-- Does not implement RF front-end operations.
-- Does not simulate advanced synchronization
-   or channel estimation techniques.
 
 ## Author
-Sainath Reddy
+Saiabhilekha Reddy
 
 ## Language
 C++ Programming language
@@ -139,4 +205,4 @@ C++ Programming language
 Electronics and Communication Engineering(ECE)
 
 ## License
-Released under the MIT License.see LICENSE
+Released under the MIT license.see LICENSE
